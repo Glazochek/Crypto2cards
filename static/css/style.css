@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Metal+Mania&family=Milonga&family=Mirza:wght@400;500;600;700&family=Oxanium:wght@200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap');
+
+
+:root {
+  --background-color: #0e1f27;;
+  --blocks-color: rgb(26, 43, 51);
+  --accent-color: rgb(39, 173, 144);
+  --light-accent-color: rgb(45, 210, 175);
+  --input-color: rgb(13, 23, 29);
+  --input-color-text: rgb(164, 168, 171);
+  --orange: rgb(244, 159, 6);
+  --red: rgb(197, 70, 72);
+}
+
+* {
+  font-family: "Oxanium", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  box-sizing: border-box;
+}
+
+.second_font {
+  font-family: "Open Sans", serif;
+  font-optical-sizing: auto;
+  font-weight: 350;
+  font-style: normal;
+  font-variation-settings: "wdth" 100;
+}
+
+*::-webkit-scrollbar {
+      display: none;
+  }
+
+a {
+    text-decoration: none;
+}
+
+html {
+    overflow: hidden;
+}
+
+html, body {
+  height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+}
+
+body > * {
+    overflow: scroll;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+    top: 0;
+    bottom: 0;
+    position: fixed;
+}
+
+.container {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+}
+
+#preloader_block {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.preloader_img {
+  height: 100%;
+}
+
+.preloader_header {
+  font-size: 45px;
+  font-weight: 700;
+  position: fixed;
+  bottom: 5vh;
+  color: rgba(255, 255, 255, 0.84);
+  text-shadow: 2px 2px 5px gray;
+}
+
+@keyframes loadingGradient {
+    0% {
+        background-position: 0 50%;
+    }
+    100% {
+        background-position: 100% 100%;
+    }
+}
+
+.loading-animation {
+    background: linear-gradient(110deg, rgba(65, 65, 65, 0.06) 25%, rgba(255, 255, 255, 0.15) 50%, rgba(12, 12, 12, 0.09) 75%);
+    background-size: 200% 100%;
+    animation: loadingGradient 1.8s ease-in-out infinite;
+    border: none;
+    border-radius: 8px;
+    color: transparent;
+}
+
+.loading-animation > * {
+    filter: blur(100px);
+}
+
+#mini_block_loader {
+    width: 75%;
+    height: 5vh;
+    border-radius: 10px;
+    position: fixed;
+    top: 8px;
+    transform: translateY(-100vh);
+    z-index: 200;
+    background-color: var(--blocks-color);
+    padding: 20px;
+    transition: all 0.5s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#mini_block_loader > div {
+    font-size: 15px;
+}
+
+.spinner {
+  height: 25px;
+  width: 25px;
+  animation: moveCircle 3s infinite ease-in-out;
+}
+
+.transaction {
+    background-color: var(--blocks-color);
+    border-radius: 15px;
+    position: relative;
+    padding: 5px 15px!important;
+}
+
+.details span {
+    margin-bottom: 5px;
+}
+
+.history h2 {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.history .transaction {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.history .transaction:last-child {
+    margin-bottom: 0;
+}
+
+.history .transaction .details {
+    display: flex;
+    flex-direction: column;
+}
+
+.history .transaction .details span {
+    font-size: 1rem;
+}
+
+.history .transaction .details small {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.51);
+}
+
+.history .transaction .amount {
+    /*font-size: 1.2rem;*/
+    font-weight: bold;
+    height: 30px;
+    justify-content: center;
+    align-content: center;
+}
+
+.history .transaction .amount.pending {
+    color: var(--accent-color);
+}
+
+.history .transaction .amount.done {
+    color: #f00;
+}
+
+
+.stylish_block {
+    padding: 20px;
+    text-align: left;
+    backdrop-filter: blur(100px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stylish_button {
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stylish_line {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 10px;
+}
+

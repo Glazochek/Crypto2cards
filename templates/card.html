@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Crypto2Cards</title>
+     <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/card.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card-container">
+            <div class="card" style="background-color: {{ card_data.colour }}">
+                <div class="card_name">{{ COMPANY_NAME }}</div>
+
+                <div class="card_number">
+                    <p>Card number</p>
+                    <h3 class="loading-animation" id="card_number">
+                        {{ card_data.card_number }}
+                        <button class="copy-btn" id="copy_card_number">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                        </button>
+                    </h3>
+                </div>
+                <div class="card_down_info">
+                    <div class="card-details">
+                        <p>Expiry date<br><span class="loading-animation">{{ card_data.expire_date }}</span></p>
+                        <p>CVV<br><span class="loading-animation">{{ card_data.CVV }}</span></p>
+                    </div>
+                    <img class="visa" src="../static/img/visa.svg" alt="#">
+                </div>
+            </div>
+            <div class="balance">
+                <h1 class="loading-animation">${{ card_data.balance.1 }}</h1>
+                <p class="loading-animation">Updated {{ card_data.balance.0 }}</p>
+            </div>
+            <div class="action_buttons_block">
+                <div class="stylish_button" id="top_up" onclick="top_up()">Top up</div>
+                <div class="stylish_button" id="upd_balance" onclick="update_balance({{ card_data.card_id }})">Update balance</div>
+            </div>
+        </div>
+        <div class="scroll_block">
+            <div class="background_history_block">
+                <div class="history">
+                    <h2>History</h2>
+                    {% if not card_data.history %}
+                    <p>No transactions yet...</p>
+                    {% else %}
+                        {% for H in card_data.history %}
+                            {% if H.0 == "Top up" %}
+                            <div class="transaction stylish_block loading-animation" onclick="document.location.href='/transaction/@{{ H.1 }}'">
+                                    <div class="details">
+                                        <span class="transaction_name">{{ H.0 }}</span>
+                                        <small class="transaction_date">{{ H.4 }}</small>
+                                    </div>
+                                    <p class="amount pending">$ {{ H.2 }}</p>
+                            </div>
+                            {% else %}
+                                <div class="transaction stylish_block loading-animation">
+                                    <div class="details">
+                                        <span class="transaction_name">{{ H.0 }}</span>
+                                        <small class="transaction_date">{{ H.1 }}</small>
+                                    </div>
+                                     <p class="amount pending"></p>
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+
+                    {% endif %}
+                    <button class="delete-btn stylish_button" id="delete-btn" onclick="delete_card({{ card_data.card_id }})">Delete card</button>
+
+            </div>
+
+    </div>
+    <script src="../static/js/card.js"></script>
+</body>
+</html>

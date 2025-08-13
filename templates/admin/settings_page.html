@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Settings</title>
+    <link rel="stylesheet" href="../../static/css/admin_panel.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Admin Panel</h2>
+        <ul>
+            <li onclick="document.location.href = '/admin_panel/users/*'">Users</li>
+            <li onclick="document.location.href = '/admin_panel/transactions/*'">Transactions</li>
+            <li onclick="document.location.href = '/admin_panel/cards_requests'">CardsRequests</li>
+            <li onclick="document.location.href = '/admin_panel/update_balance_requests'">UpdateBalanceRequests</li>
+        </ul>
+        <ul>
+            <li onclick="document.location.href = '/admin_panel/settings'" class="active">Settings</li>
+        </ul>
+        <ul class="logout">
+            <li onclick="document.location.href = '/logout'">Log out</li>
+        </ul>
+    </div>
+
+    <div class="content">
+        <div class="settings-container">
+            <div class="settings-section">
+                <h2 class="settings-section-title">Payment Settings</h2>
+                <div class="input-group">
+                    <label class="input-label">Card Cost (USDT)</label>
+                    <div class="input-wrapper">
+                        <input type="number"
+                               class="input-field"
+                               value="{{ settings.CARD_COST_USDT }}"
+                               id="CARD_COST_USDT"
+                               min="0"
+                               step="0.01"
+                               placeholder="Enter card cost">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">Minimum Payment Amount (USDT)</label>
+                    <div class="input-wrapper">
+                        <input type="number"
+                               class="input-field"
+                               value="{{ settings.MINIMUM_PAYMENT_AMOUNT_USDT }}"
+                               id="MINIMUM_PAYMENT_AMOUNT_USDT"
+                               min="0"
+                               step="0.01"
+                               placeholder="Enter minimum payment amount">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">Transaction Fee (%)</label>
+                    <div class="input-wrapper">
+                        <input type="number"
+                               class="input-field"
+                               value="{{ settings.TRANSACTION_FEE_PERCENT }}"
+                               id="TRANSACTION_FEE_PERCENT"
+                               min="0"
+                               step="0.1"
+                               placeholder="Enter transaction fee percentage">
+                    </div>
+                </div>
+            </div>
+
+            <button class="save-button" id="save_changes">Save Changes</button>
+        </div>
+    </div>
+    <script src="../static/js/settings_page.js"></script>
+</body>
+</html>

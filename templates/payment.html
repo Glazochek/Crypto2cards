@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Payment</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/top_up.css">
+</head>
+<body>
+    <div id="preloader_block" style="display: none">
+        <img src="../static/img/loading_img/tube-spinner.svg" alt="#" class="spinner">
+    </div>
+
+    <div class="form_scroll_block">
+        <div class="form-container">
+            <form class="card-form">
+
+                <div class="payment_details">
+                    <h1>Complete Payment</h1>
+                    <div class="qrcode_block">
+                        <img src="{{ context.qr_code }}" alt="#" class="qrcode" id="qrcode">
+                    </div>
+
+                    <div class="timer-alert">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <span id="payment_time">Time remaining: --:--</span>
+                    </div>
+
+                    <div class="payment-details">
+                        <div class="detail-group">
+                            <label>Network</label>
+                            <div class="detail-field stylish_block">
+                                <span id="chosen_network">{{ context.network }}</span>
+                            </div>
+                        </div>
+
+                        <div class="detail-group">
+                            <label>Amount to Send</label>
+                            <div class="detail-field stylish_block">
+                                <span id="pay_amount">{{ context.amount }} {{ context.crypto }}</span>
+                                <button class="copy-btn" id="copy_pay_amount">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="fees_block">
+                                {% for fee in fees %}
+                                <div class="fee_text">{{ fee.0 }} - {{ fee.1 }}</div>
+                                {% endfor %}
+                            </div>
+
+                        </div>
+
+                        <div class="detail-group">
+                            <label>Recipient Address</label>
+                            <div class="detail-field stylish_block">
+                                <span class="truncate" id="crypto_address">{{ context.address }}</span>
+                                <button class="copy-btn" id="copy_crypto_address">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="check-payment-btn stylish_button" id="topUpButton">Check payment status</button>
+                    <button class="cancel-btn stylish_button" id="cancelButton">Cancel Payment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="../static/js/main.js"></script>
+    <script>
+        const expired_at = '{{ context.expired_at }}'
+        const order_id = '{{ context.order_id }}'
+        const uuid = '{{ context.uuid }}'
+        const usdt_amount = '{{ context.usdt_amount }}'
+        const amount = '{{ context.amount }}'
+        const address = '{{ context.address }}'
+    </script>
+    <script src="../static/js/payment.js"></script>
+</body>
+</html>

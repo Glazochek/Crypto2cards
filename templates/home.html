@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">    <title>Crypto2Cards</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/home.css">
+</head>
+<body>
+    <div class="background"></div>
+
+    <div id="mini_block_loader">
+        <div>loading...</div>
+        <img src="../static/img/loading_img/tube-spinner.svg" alt="#" class="spinner">
+    </div>
+    <div class="background_block"></div>
+
+    <div id="more_block">
+        <div class="more_list">
+            <div class="information">
+                <a href="/text/about_us">About Us <img src="../static/img/Arrow.png" alt="#" class="arrow"></a>
+                <a href="/text/FAQ">FAQ <img src="../static/img/Arrow.png" alt="#" class="arrow"></a>
+                <a href="/text/limits">Limits <img src="../static/img/Arrow.png" alt="#" class="arrow"></a>
+                <a href="/text/privacy_policy">Privacy <img src="../static/img/Arrow.png" alt="#" class="arrow"></a>
+                <a href="/text/terms">Terms <img src="../static/img/Arrow.png" alt="#" class="arrow"></a>
+            </div>
+            <div class="contacts">
+                <a href="https://t.me/glazxchek">Support <img src="../static/img/Arrow.png" alt="#" class="arrow"></a>
+                <a href="https://t.me/glazxchek">Contact Us <img src="../static/img/Arrow.png" alt="#" class="arrow"></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification_block" id="notification_block">
+        <div class="ntf_header">Notifications</div>
+        <div class="ntfs_list">
+            <div id="no_notifications" style="display: none">You have no notifications...</div>
+            <div class="notification stylish_block loading-animation" style="display: none">
+                <div class="txt"></div>
+                <div class="date"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" style="opacity: 100%;">
+        <div class="header">
+            <div class="text_header">
+                <div class="menu" onclick="more_open()">
+                    <svg width="30px" height="30px" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" fill="none">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"/>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+                        <g id="SVGRepo_iconCarrier"> <path fill="#ffffff" fill-rule="evenodd" d="M19 4a1 1 0 01-1 1H2a1 1 0 010-2h16a1 1 0 011 1zm0 6a1 1 0 01-1 1H2a1 1 0 110-2h16a1 1 0 011 1zm-1 7a1 1 0 100-2H2a1 1 0 100 2h16z"/> </g>
+                    </svg>
+                </div>
+                <div class="loading-animation" id="first_row">---------</div>
+                <div class="notifications" onclick="notifications_open()">
+                    <div id="red_number" style="display: none;"></div>
+                    <svg fill="#ffffff" version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24" xml:space="preserve" width="30px" height="30px">
+                        <g id="SVGRepo_bgCarrier" stroke-width="0"/>
+                        <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"/>
+                        <g id="SVGRepo_iconCarrier"> <style type="text/css"> .st0{fill:none;} </style> <g id="surface1"> <path d="M12,2c-0.8,0-1.5,0.7-1.5,1.5v0.7C7.3,4.9,5,7.6,5,11v4.5l-2,2.3V19h18v-1.2l-2-2.3V11c0-3.4-2.3-6.1-5.5-6.8V3.5 C13.5,2.7,12.8,2,12,2z M10,20c0,1.1,0.9,2,2,2c1.1,0,2-0.9,2-2H10z"/> </g> <rect class="st0" width="24" height="24"/> </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="wallet stylish_block" id="wallet">
+            <div class="wallet_block">
+                <div class="wtext">Wallet</div>
+                <div class="add_card" onclick="add_card_page()">
+                    +
+                </div>
+            </div>
+
+            <div id="cards_block">
+                <div class="card stylish_line loading-animation">
+                   <div class="card_image_block">
+                       <div>
+                           <svg class="card_image" width="83" height="59" viewBox="0 0 83 59" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect class="change_color" width="82.9166" height="58.6765" rx="7" fill="#B33636"/>
+                                <rect y="12.1078" width="82.9166" height="11.1765" fill="#D9D9D9"/>
+                                <rect x="4.87744" y="32.1323" width="34.5486" height="4.19118" rx="2.09559" fill="#D9D9D9"/>
+                                <rect x="4.87744" y="40.049" width="10.9743" height="4.19118" rx="2.09559" fill="#D9D9D9"/>
+                                <rect x="18.2905" y="40.049" width="10.1614" height="4.19118" rx="2.09559" fill="#D9D9D9"/>
+                                <rect x="58.5293" y="32.1323" width="17.4775" height="13.5049" rx="5" fill="#D9D9D9"/>
+                            </svg>
+                       </div>
+                   </div>
+                    <div class="details">
+                        <span class="card_balance">$ --- ---</span>
+                        <small class="card_number">**** ---- ---- ****</small>
+                    </div>
+                </div>
+
+                <div class="no_card loading-animation" id="no_cards" style="display: none">
+                   <div class="card_image_block" onclick="add_card_page()">
+                       <svg class="card_image" width="83" height="59" viewBox="0 0 83 59" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect opacity="0.4" x="2" y="2" width="78.9166" height="54.6765" rx="5" stroke="#50586D" stroke-width="4" stroke-dasharray="12 12"/>
+                            <rect x="39" y="18" width="4" height="23" fill="#404758"/>
+                            <rect width="4" height="23" transform="matrix(0 -1 -1 0 52.5 31.5)" fill="#404758"/>
+                        </svg>
+                   </div>
+                   <div class="details">
+                        <span class="no_card_text">Add first card to get started!</span>
+                   </div>
+                </div>
+            </div>
+
+            <div class="all-card" id="all-card-btn" onclick="all_cards()" style="display: none;">
+                All cards
+            </div>
+        </div>
+
+        <h2 class="history_txt">History</h2>
+        <div class="history">
+            <div id="no_history" style="display: none">No action done yet.</div>
+            <div class="transaction stylish_block loading-animation">
+                <div class="details">
+                    <span class="transaction_name">---</span>
+                    <small class="transaction_date">---</small>
+                </div>
+                <p class="amount pending"></p>
+            </div>
+        </div>
+    </div>
+    <div id="dark_background" style="display: none;"></div>
+
+    <script src="../static/js/main.js"></script>
+    <script src="../static/js/home.js"></script>
+</body>
+</html>

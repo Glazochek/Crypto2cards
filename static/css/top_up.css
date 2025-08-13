@@ -1,0 +1,370 @@
+body {
+    overflow: hidden!important;
+    font-family: Arial, sans-serif;
+    color: #ffffff;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--background-color);
+}
+
+.form-container {
+    padding: 20px 30px;
+    width: 100vw;
+    height: 100vh;
+}
+
+.form-container h1 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    background-color: #0a161c;
+    color: var(--accent-color);
+    font-size: 14px;
+    margin-top: 10px;
+    border: rgba(255, 255, 255, 0.1) 1px solid;
+}
+
+.form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.66);
+}
+
+
+.form-group .skip-btn {
+    display: inline-block;
+    padding: 10px 15px;
+    margin-top: 5px;
+    color: #ffffff;
+    text-align: center;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-submit {
+    display: block;
+    padding: 12px;
+    border-radius: 10px;
+    background-color: var(--accent-color);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+
+    position: fixed;
+    bottom: 5vh;
+    width: 85vw;
+
+    border: rgba(255, 255, 255, 0.1) 1px solid;
+}
+
+.btn-submit:hover {
+    background: linear-gradient(90deg, #71d3bf, #5ac5b1);
+}
+
+.crypto-buttons,
+.network-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.button {
+    padding: 10px 20px;
+    background-color: var(--blocks-color);
+    border: 1px solid var(--accent-color);
+    border-radius: 5px;
+    cursor: pointer;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.button.active {
+    background-color: var(--accent-color);
+    border: 1px solid var(--accent-color);
+    color: #ffffff;
+}
+
+.button:hover {
+    background-color: #4ea898;
+}
+
+.hidden {
+    display: none;
+}
+
+.form_scroll_block {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+    overflow-y: scroll;
+    display: flex;
+    width: 400vw;
+    height: 100vh;
+    transition: all 0.5s ease;
+}
+
+.spinner {
+  height: 70px;
+  width: 70px;
+}
+
+.payment_details {
+    width: 100%;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    justify-content: start;
+}
+
+.info_block {
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+}
+
+.info_block > div {
+    padding: 5px;
+    border-radius: 5px;
+    background-color: #1d2c33;
+    font-size: 15px;
+    color: var(--accent-color);
+}
+
+.info_block > p {
+    margin-bottom: 5px;
+}
+
+.qrcode_block {
+    height: 30vh;
+    width: 30vh;
+    border-radius: 15px;
+    background-color: white;
+    margin: auto;
+    margin-bottom: 20px;
+}
+
+.qrcode {
+    height: 100%;
+}
+
+.card-form h1 {
+    margin-bottom: 30px;
+    font-size: 25px;
+}
+
+.card-form label {
+    margin-bottom: 5px;
+    font-size: 15px;
+}
+
+.card-form input {
+    height: 50px;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.card-form input:focus {
+    outline: var(--accent-color) 2px solid;
+}
+
+#form-page-3 {
+    height: 75vh;
+}
+
+#network-title {
+    margin-top: 7vh;
+}
+
+
+.payment-card {
+    background: var(--background-color);
+    border-radius: 12px;
+    width: 100%;
+    overflow-y: scroll;
+}
+
+.card-header p {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+}
+
+.qr-container {
+    background: rgba(255, 255, 255, 0.92);
+    padding: 16px;
+    border-radius: 8px;
+    width: fit-content;
+    margin: 0 auto 24px;
+}
+
+.qr-code {
+    width: 200px;
+    height: 200px;
+}
+
+.timer-alert {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid #f59e0b;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #f59e0b;
+}
+
+.payment-details {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.detail-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.detail-group label {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 2px;
+}
+
+.detail-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--input-color);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-family: monospace;
+}
+
+.copy-btn {
+    display: flex;
+    align-content: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    aspect-ratio: 1 / 1;
+}
+
+.copy-btn:hover {
+    background: rgba(148, 163, 184, 0.1);
+}
+
+.action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.check-payment-btn {
+    background: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.check-payment-btn:hover {
+    background: var(--light-accent-color);
+}
+
+.cancel-btn {
+    background: transparent;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+    margin-bottom: 25px;
+}
+
+.cancel-btn:hover {
+    background: #334155;
+    color: white;
+}
+
+.check-payment-btn, .cancel-btn {
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 18px;
+    text-align: center;
+}
+
+.truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 280px;
+}
+
+@media (max-width: 480px) {
+    .truncate {
+        max-width: 200px;
+    }
+}
+
+.fees_block {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    text-align: left;
+}
+
+.fee_text {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.26);
+    margin-bottom: 3px;
+}
+
+.error_text {
+    background: rgba(245, 11, 11, 0.1);
+    border: 1px solid #f50b0b;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 24px;
+    align-items: center;
+    color: #f50b0b;
+    margin-top: 15px;
+}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="../../static/css/admin_panel.css">
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Admin Panel</h2>
+        <ul>
+            <li onclick="document.location.href = '/admin_panel/users/*'">Users</li>
+            <li onclick="document.location.href = '/admin_panel/transactions/*'">Transactions</li>
+            <li onclick="document.location.href = '/admin_panel/cards_requests'" class="active">CardsRequests</li>
+            <li onclick="document.location.href = '/admin_panel/update_balance_requests'">UpdateBalanceRequests</li>
+        </ul>
+        <ul>
+            <li onclick="document.location.href = '/admin_panel/settings'">Settings</li>
+        </ul>
+        <ul class="logout">
+            <li onclick="document.location.href = '/logout'">Log out</li>
+        </ul>
+    </div>
+    <div class="content">
+
+        <div id="cardsRequests" class="section">
+            <h1>Cards Requests</h1>
+            <table>
+                <thead>
+                    <tr>
+                        {% for row in cards_requests_header %}
+                        <th>{{row}}</th>
+                        {% endfor %}
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in cards_requests %}
+                    <tr id="card_request_{{row.0}}_{{row.5}}">
+                        <td><a href="/admin_panel/users/{{row.0}}">{{row.0}}</a></td>
+                        <td>{{row.1}}</td>
+                        <td>{{row.2}}</td>
+                        <td>{{row.3}}</td>
+                        <td>
+                            <button class="accept" onclick="openPopupNewCard('{{row.0}}','{{row.1}}')">Accept</button>
+                            <button class="decline" onclick="decline_new_card('{{row.0}}','{{row.1}}')">Decline</button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <div class="popup" id="popup">
+            <div class="popup-content" id="new_card" style="display: none">
+                <button class="close-button" onclick="closePopup('new_card')">&times;</button>
+                <h3>Send card details to user#<span id="chat_id"></span></h3>
+                <label for="cardNumber">Card Number</label>
+                <input type="text" id="cardNumber" placeholder="xxxx xxxx xxxx xxxx" required>
+                <label for="expiryDate">Expiry Date</label>
+                <input type="text" id="expiryDate" placeholder="xx/xx" required>
+                <label for="cvv">CVV</label>
+                <input type="text" id="cvv" placeholder="xxx" required>
+                <button class="send" id="send_new_card">Send Card</button>
+            </div>
+        </div>
+
+    </div>
+    <script src="../../static/js/admin_panel.js"></script>
+</body>
+</html>

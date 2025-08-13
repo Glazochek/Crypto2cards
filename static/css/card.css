@@ -1,0 +1,203 @@
+/* General Styles */
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background-color: #20343d;
+    color: #ffffff;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    padding: 0;
+    padding-top: 10px;
+}
+
+.card-container {
+    margin-bottom: 30px;
+    width: 90%;
+
+}
+
+.card {
+    background-color: #6e34a2;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 30px;
+    text-align: left;
+}
+
+.card h2 {
+    margin: 0;
+    font-size: 20px;
+    color: #e3d4f4;
+}
+
+.card h3 {
+    margin: 10px 0;
+    font-size: 18px;
+    font-weight: normal;
+    letter-spacing: 1px;
+}
+
+.card p {
+    margin: 5px 0;
+    font-size: 14px;
+    color: #c3b2d9;
+}
+
+.card-details {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.card-details span {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+
+/* Balance Section */
+.balance h1 {
+    font-size: 30px;
+    margin: 20px 0 5px;
+}
+
+.balance p {
+    margin: 0;
+    color: #a295b7;
+    font-size: 14px;
+}
+
+.history {
+    text-align: left;
+}
+
+.history h2 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+/* Delete Button */
+#delete-btn {
+    background-color: rgba(232, 78, 78, 0.3);
+    color: rgba(232, 78, 78, 0.82);
+    border-radius: 8px;
+    padding: 10px 40px;
+    margin-top: 25px;
+    margin-bottom: 25px;
+    font-size: 20px;
+    cursor: pointer;
+    width: 100%;
+}
+
+#delete-btn:hover {
+    background-color: rgba(232, 78, 78, 0.5);
+    color: rgba(232, 78, 78, 0.9);
+}
+
+.card_name {
+    font-size: 25px;
+    padding-bottom: 30px;
+    text-align: right;
+    color: rgba(255, 255, 255, 0.63);
+}
+
+.card_number h3 {
+    margin-top: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-content: center;
+}
+
+.card_number p {
+    margin-bottom: 3px;
+}
+
+.balance p {
+    font-size: 18px;
+    color: #9b9b9b;
+}
+
+.card-details {
+    width: 44%;
+}
+
+.card_down_info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.visa {
+    height: 40px;
+    padding-top: 20px;
+}
+
+.background_history_block {
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+    padding: 20px;
+    width: 100%;
+    background: #0d1e26;
+    position: relative;
+}
+
+.scroll_block {
+    width: 100vw;
+}
+
+.action_buttons_block {
+    margin-top: 25px;
+    justify-content: space-around;
+    display: flex;
+    height: 45px;
+}
+
+#top_up, #upd_balance {
+    background-color: #1a2b33;
+    border-radius: 10px;
+    padding: 10px 25px;
+    align-content: center;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+#top_up:hover, #upd_balance:hover {
+    background-color: #385d6e;
+}
+
+#top_up {
+    width: 35%;
+}
+#upd_balance {
+    width: 60%;
+}
+
+.card-details > p, .card_number > p {
+    color: rgba(255, 255, 255, 0.68);
+}
+
+.copy-btn {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.69);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    margin-left: 7px;
+    display: flex;
+    align-content: center;
+    justify-content: center;
+}
+
+.copy-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}

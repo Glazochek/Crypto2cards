@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Required</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <style>
+
+        body {
+            background-color: var(--background-color);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            color: white;
+        }
+
+        .register-container {
+            background-color: var(--blocks-color);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .register-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 24px;
+        }
+
+        .register-title {
+            font-size: 24px;
+            margin-bottom: 16px;
+            color: white;
+        }
+
+        .register-description {
+            color: var(--input-color-text);
+            margin-bottom: 32px;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .benefits-list {
+            text-align: left;
+            margin-bottom: 32px;
+            color: var(--input-color-text);
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .benefit-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 12px;
+            flex-shrink: 0;
+            fill: var(--accent-color);
+        }
+
+        .register-button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .register-button:hover {
+            background-color: var(--light-accent-color);
+        }
+
+        .login-link {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .login-link:hover {
+            color: var(--light-accent-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container stylish_block">
+        <svg class="register-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="8" r="4" stroke="var(--accent-color)" stroke-width="2"/>
+            <path d="M4 20C4 17.2386 6.23858 15 9 15H15C17.7614 15 20 17.2386 20 20" stroke="var(--accent-color)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+
+        <h1 class="register-title">Create Your Account</h1>
+        <p class="register-description">
+            To start using this app you should registrate in bot conversation.
+        </p>
+        <button class="register-button" onclick="window.Telegram.WebApp.close()">Register Now</button>
+    </div>
+</body>
+</html>

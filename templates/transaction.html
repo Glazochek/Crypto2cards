@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/transaction.css">
+</head>
+<body>
+
+    <div class="container">
+        {% if status == "failed" %}
+            <div class="error-icon">
+                <div class="error-circle">
+                    <svg class="x-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+            <h1 class="title">Payment unsuccessful</h1>
+        {% else %}
+            <div class="success-icon">
+                <div class="success-circle">
+                    <svg class="checkmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 6L9 17L4 12" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            </div>
+            <h1 class="title">Payment successful</h1>
+        {% endif %}
+
+
+        <div class="details-card">
+            <div class="detail-row">
+                <span class="detail-label">Amount</span>
+                <span class="detail-value">{{ amount }} USDT</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Time</span>
+                <span class="detail-value">{{ payment_time }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Status</span>
+                <span class="detail-value {% if status == 'failed' %} failed {% else %} success {% endif %}">{{ status }}</span>
+            </div>
+            <div class="detail-row">
+                <span class="detail-label">Transaction ID</span>
+                <span class="detail-value">{{ order_id }}</span>
+            </div>
+        </div>
+         {% if not hide_btn %}
+            <div class="success_button" onclick="document.location.href = '/'">Home</div>
+         {% endif %}
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.BackButton.show();
+        tg.onEvent('backButtonClicked', () => {
+            window.history.back();
+            tg.BackButton.hide();
+        })
+    </script>
+</body>
+</html>

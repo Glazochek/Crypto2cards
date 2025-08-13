@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>Enter Card Info</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/top_up.css">
+</head>
+<body>
+    <div id="preloader_block" style="display: none">
+        <img src="../static/img/loading_img/tube-spinner.svg" alt="#" class="spinner">
+    </div>
+
+    <div class="form_scroll_block">
+        <div class="form-container" id="form-page-2">
+            <form class="card-form" id="card-form-2">
+                <h1>Enter Card Amount</h1>
+                <div class="form-group">
+                    <label for="amount">
+                        {% if add_card %}
+                            For creating a new card you should have at least ${{ card_cost }} on it.
+                            <br><br>
+                            Enter card amount from ${{ card_cost }} to $10000
+                        {% else %}
+                            Enter card amount from ${{ min_top_up }} to $10000
+                        {% endif %}
+                        <div class="error_text" style="display: none;"></div>
+                    </label>
+                    <input type="text" id="amount" name="amount" placeholder="{% if add_card %}{{ card_cost }}{% else %}{{ min_top_up }}{% endif %} – 10000" required>
+                </div>
+                <button type="submit" class="btn-submit stylish_button">Continue</button>
+            </form>
+        </div>
+
+        <div class="form-container" id="form-page-3">
+            <form class="card-form" id="card-form-3">
+                <h1>Select Crypto Currency</h1>
+                <div class="crypto-buttons">
+                    {% for crypto in crypto_list %}
+                        <button class="button" data-crypto="{{ crypto.0 }}">{{ crypto.1 }}</button>
+                    {% endfor %}
+                </div>
+                <h1 id="network-title" class="hidden">Select network of <span id="crypto-name"></span></h1>
+                <div class="network-buttons hidden" id="network-container"></div>
+                <button class="btn-submit" id="crypto_btn_submit">Continue</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../static/js/main.js"></script>
+    <script>
+        {% if add_card %}
+            const minimum_amount = {{ card_cost }};
+        {% else %}
+            const minimum_amount = {{ min_top_up }};
+        {% endif %}
+        const maximum_amount = 10000;
+    </script>
+    <script src="../static/js/top_up.js"></script>
+</body>
+</html>

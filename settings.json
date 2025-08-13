@@ -1,0 +1,22 @@
+{
+    "CARD_COST_USDT": 25,
+    "MINIMUM_PAYMENT_AMOUNT_USDT": 15,
+    "TRANSACTION_FEE_PERCENT": 10,
+    "ADMIN_LIST": [
+        "6101675510"
+    ],
+    "ALLOWED_CRYPTO": [
+        ["USDT", "USDT"],
+        ["ETH", "Ethereum"],
+        ["TRX", "TRON"],
+        ["SOL", "Solan"]
+    ],
+    "ALLOWED_COLORS": [
+        "#743594",
+        "#B85824",
+        "#3B8F3D",
+        "#5064B5",
+        "#cbbe50",
+        "#B23636"
+    ]
+}
